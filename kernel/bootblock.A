@@ -101,6 +101,7 @@ loaddone:                     ; yes - fall through here
   mov ax, 0x1000              ; jump to the kernel code
   mov ds, ax
   jmp 0x1000:0x0
+;
 bios_putstring:               ; routine to print an entire string
   mov al, [si]
   cmp al, 0x0
@@ -108,9 +109,10 @@ bios_putstring:               ; routine to print an entire string
   call bios_putchar
   inc si
   jmp bios_putstring
-bios_putstring_done:
+  bios_putstring_done:
   ret
-  bios_putchar:
+;
+bios_putchar:
   push ax
   push bx
   mov ah, 0xe
@@ -119,6 +121,8 @@ bios_putstring_done:
   pop bx
   pop ax
   ret
+
+; DATA
 loadmsg: db 'bootblock: loading kernel...', 0xd, 0xa, 0
 bootmsg: db 0xd, 0xa, 'bootblock: booting kernel...', 0xd, 0xa, 0
 disk_number: db 0

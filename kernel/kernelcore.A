@@ -183,7 +183,7 @@ bios_putstring:
   call bios_putchar
   inc si
   jmp bios_putstring
-bios_putstring_done:
+  bios_putstring_done:
   ret
 
 ; bios_putchar invokes the bios to display

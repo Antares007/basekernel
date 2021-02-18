@@ -4,13 +4,12 @@ This software is distributed under the GNU General Public License.
 See the file LICENSE for details.
 */
 
-#include "console.h"
-#include "device.h"
 #include "interrupt.h"
 #include "ioports.h"
 #include "kernel/ascii.h"
 #include "kernelcore.h"
 #include "process.h"
+#include "string.h"
 
 #define KEYBOARD_PORT 0x60
 

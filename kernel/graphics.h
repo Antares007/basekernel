@@ -31,6 +31,7 @@ void graphics_bgcolor(struct graphics *g, struct graphics_color c);
 int graphics_clip(struct graphics *g, int x, int y, int w, int h);
 
 void graphics_scrollup(struct graphics *g, int x, int y, int w, int h, int dy);
+void graphics_pixel(struct graphics *g, int x, int y);
 void graphics_rect(struct graphics *g, int x, int y, int w, int h);
 void graphics_clear(struct graphics *g, int x, int y, int w, int h);
 void graphics_line(struct graphics *g, int x, int y, int w, int h);

@@ -9,6 +9,7 @@ See the file LICENSE for details.
 #include "interrupt.h"
 #include "ioports.h"
 #include "process.h"
+#include "string.h"
 
 #define CLICKS_PER_SECOND 10
 

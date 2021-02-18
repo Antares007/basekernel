@@ -5,6 +5,7 @@ See the file LICENSE for details.
 */
 
 #include "kmalloc.h"
+#include "string.h"
 #include "console.h"
 #include "kernel/types.h"
 #include "memorylayout.h"

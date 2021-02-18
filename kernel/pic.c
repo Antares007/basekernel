@@ -7,6 +7,7 @@ See the file LICENSE for details.
 #include "console.h"
 #include "ioports.h"
 #include "kernel/types.h"
+#include "string.h"
 
 #define PIC_ICW1 0x11
 #define PIC_ICW4_MASTER 0x01

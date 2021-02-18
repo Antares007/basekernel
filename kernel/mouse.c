@@ -11,6 +11,7 @@ See the file LICENSE for details.
 #include "kernel/ascii.h"
 #include "kernelcore.h"
 #include "process.h"
+#include "string.h"
 
 /*
 The PS2 interface uses a data port and a command port.

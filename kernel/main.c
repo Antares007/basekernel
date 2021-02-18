@@ -10,6 +10,7 @@ See the file LICENSE for details.
 #include "console.h"
 #include "device.h"
 #include "diskfs.h"
+#include "font.h"
 #include "graphics.h"
 #include "interrupt.h"
 #include "kernel/ascii.h"
@@ -39,6 +40,7 @@ int kernel_main() {
   console_init(g);
   console_addref(&console_root);
 
+  printf("video: %d x %d %d\n", video_xres, video_yres, video_xbytes);
   printf("video: %d x %d\n", video_xres, video_yres, video_xbytes);
   printf("kernel: %d bytes\n", kernel_size);
 
@@ -50,15 +52,27 @@ int kernel_main() {
   mouse_init();
   keyboard_init();
   process_init();
-  ata_init();
-  cdrom_init();
-  diskfs_init();
+  //ata_init();
+  //cdrom_init();
+  //diskfs_init();
 
   printf("\nKERNEL SHELL READY:\n");
-  kshell_launch();
+  // kshell_launch();
 
+  graphics_line(g, 0, 0, graphics_width(g), graphics_height(g));
+  for (int y = 0; y < 128; y++) 
+    for (int x = 0; x < 512; x++) {
+      unsigned char c = modum32bitmap[y * 512 + x];
+      graphics_fgcolor(
+          g, (struct graphics_color){.r = c, .g = 0, .b = 0, .a = 0});
+      graphics_pixel(g, x, y);
+    }
+  // modum32bitmap[]
+  graphics_fgcolor(
+      g, (struct graphics_color){.r = 0xff, .g = 0xff, .b = 0xff, .a = 0});
   while (1) {
-    console_putchar(&console_root, keyboard_read(0));
+    char ch = keyboard_read(0);
+    console_putchar(&console_root, ch);
   }
 
   return 0;

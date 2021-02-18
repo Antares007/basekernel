@@ -7,10 +7,7 @@ See the file LICENSE for details.
 #include "graphics.h"
 #include "bitmap.h"
 #include "font.h"
-#include "ioports.h"
-#include "kernel/types.h"
 #include "kmalloc.h"
-#include "process.h"
 #include "string.h"
 
 #define FACTOR 256
@@ -182,7 +179,9 @@ static inline void plot_pixel(struct bitmap *b, int x, int y,
     v[2] = (c.b * b + v[2] * a) >> 8;
   }
 }
-
+void graphics_pixel(struct graphics *g, int x, int y) {
+  plot_pixel(g->bitmap, x, y, g->fgcolor);
+}
 void graphics_rect(struct graphics *g, int x, int y, int w, int h) {
   int i, j;
 

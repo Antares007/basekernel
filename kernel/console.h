@@ -7,10 +7,10 @@ See the file LICENSE for details.
 #ifndef CONSOLE_H
 #define CONSOLE_H
 
-#include "device.h"
+//#include "device.h"
 #include "graphics.h"
-#include "kernel/types.h"
-#include "string.h"
+//#include "kernel/types.h"
+//#include "string.h"
 
 /*
 console_init creates the very first global console that
